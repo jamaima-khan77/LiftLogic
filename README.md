@@ -1,0 +1,130 @@
+# LiftLogic: Elevator Dispatch and Waiting-Time Optimization Simulator
+
+LiftLogic is a console-based C++ simulation for a 7-level, 2-elevator building. It compares elevator dispatch strategies using the same passenger request set to measure waiting time and unnecessary movement.
+
+> **Course project** — Bahria University, Computer Programming (1st Semester UG), Software Engineering Department, Section A.
+
+## Team
+
+| Name | Enrollment Number | GitHub Username | Role |
+|---|---|---|---|
+| Asad Jehan Zeb (Leader) | 09-131262-021 | `TBD-asad` | Core model, dispatch logic, integration |
+| Jamaima Khan | 09-131262-033 | `TBD-jamaima` | Request input/generation, simulation engine, display/what-if |
+| Abdullah Wajid | 09-131262-007 | `TBD-abdullah` | Metrics, comparison reporting, file handling, testing/docs |
+
+> Replace `TBD-*` GitHub usernames with actual accounts before final submission.
+
+## Problem Statement
+
+Students and staff in a 7-level department building (Basement, Ground, Floors 1–5) often wait too long for elevators during peak periods. The issue is not only elevator count, but how requests are assigned. A poor dispatch rule can leave one elevator busy while another is idle, increasing wait time and unnecessary travel.
+
+LiftLogic asks: **given the same passenger requests and two elevators, which dispatch strategy minimizes waiting time and unnecessary movement?**
+
+## Features (Planned)
+
+- **Building model:** 7 levels (`B=-1, G=0, 1..5`) and 2 elevators by default.
+- **Request handling:** manual entry and random generation with fixed seed.
+- **Traffic patterns:** random, morning peak, class changeover.
+- **Dispatch strategies:** Round-robin, Distance-only, LiftLogic heuristic.
+- **Metrics:** average wait, longest wait, total floors travelled, passengers served.
+- **Fair comparison:** same request set across all strategies.
+- **What-if mode:** compare 1, 2, and 3 elevators.
+- **Reports:** save/load simulation reports using file handling.
+- **Console visualization:** simple shaft/status snapshot view.
+
+## C++ Concepts Used
+
+| Concept | Planned/Current Use |
+|---|---|
+| Structures | `Elevator`, `PassengerRequest`, `SimulationResult` model simulation entities and metrics. |
+| Arrays | Store elevators, requests, queues, and per-strategy results. |
+| Pointers | Pass/traverse elevators and requests; select best elevator during dispatch. |
+| Functions | Validation, floor helpers, dispatch strategies, simulation, metrics, file I/O. |
+| Loops | Menu loop, request processing, elevator evaluation, simulation/report iteration. |
+| Conditionals | Input validation, strategy decisions, tie handling, direction/status checks. |
+| File handling (bonus) | Save/load simulation reports with `ofstream`/`ifstream`. |
+
+## Project Structure
+
+```text
+LiftLogic/
+├── README.md
+├── ABOUT.md
+├── .gitignore
+├── docs/
+│   └── PR_PLAN.md
+├── include/
+│   ├── Constants.h
+│   ├── Elevator.h
+│   ├── FloorUtils.h
+│   ├── PassengerRequest.h
+│   └── SimulationResult.h
+└── src/
+    ├── FloorUtils.cpp
+    └── main.cpp
+```
+
+## Build and Run (PR 1 Scaffold)
+
+### Prerequisites
+
+- A C++17-compatible compiler (g++, clang++, or MSVC).
+
+### Compile (g++)
+
+From the `LiftLogic/` directory:
+
+```bash
+g++ -std=c++17 -Wall -Wextra -Iinclude src/*.cpp -o liftlogic
+```
+
+### Run
+
+```bash
+./liftlogic      # Linux/macOS
+.\liftlogic.exe  # Windows
+```
+
+## Current PR 1 Status
+
+This commit establishes the **project foundation**:
+
+- Repository/project scaffold.
+- Core domain structures: `Elevator`, `PassengerRequest`, `SimulationResult`.
+- Floor constants and helpers (`floorToIndex`, `floorLabel`, `isValidFloor`, `floorsDistance`).
+- Initial console menu skeleton.
+- README, ABOUT, and 9-PR delivery plan.
+
+Simulation logic, dispatch strategies, random generation, reporting, and file handling are planned in subsequent PRs.
+
+## 9-PR Plan (3 PRs per Member)
+
+| PR | Owner | Branch (suggested) | Scope | Main deliverables | Acceptance check |
+|---:|---|---|---|---|---|
+| 1 | Asad Jehan Zeb | `asad/pr1-project-scaffold` | Scaffold & core model | README, ABOUT, .gitignore, core structs, floor helpers, menu skeleton | Builds; docs/team/problem are clear |
+| 2 | Jamaima Khan | `jamaima/pr2-request-input-validation` | Request input & validation | Manual request entry, parsing, range/time checks, request storage | Invalid input rejected; valid requests stored |
+| 3 | Abdullah Wajid | `abdullah/pr3-results-formatting` | Metrics & output format | `SimulationResult` population, formatted metric/table helpers | Mock metrics render correctly |
+| 4 | Asad Jehan Zeb | `asad/pr4-dispatch-strategies` | Dispatch strategies | Round-robin, Distance-only, LiftLogic heuristic, pickup estimate, pointer selection | Same request assigns expected elevator |
+| 5 | Jamaima Khan | `jamaima/pr5-simulation-engine` | Simulation engine & display | Arrival-order simulation, state updates, wait/movement tracking, shaft/status view | End-to-end run on sample requests |
+| 6 | Abdullah Wajid | `abdullah/pr6-comparison-reporting` | Strategy comparison | Same-input strategy runs, avg/max wait, movement, served, comparison table | Fair comparison displayed |
+| 7 | Asad Jehan Zeb | `asad/pr7-integration-menu-flow` | Integration & menu flow | Full menu wiring, strategy selection, cleanup/lifecycle, integration fixes | Menu paths work without crashes/leaks |
+| 8 | Jamaima Khan | `jamaima/pr8-random-whatif` | Random generation & what-if | Fixed-seed generator, 3 traffic patterns, 1/2/3 elevator what-if mode | Seed reproducible; what-if works |
+| 9 | Abdullah Wajid | `abdullah/pr9-file-tests-docs` | File handling, tests, polish | Save/load reports, edge-case tests, mockups/output, final doc alignment | Reports persist/load; docs match behavior |
+
+## Collaboration Rules
+
+- Each member uses their own GitHub account and commits their own work.
+- No single final upload; commits should be small and regular.
+- Use clear commit messages, e.g. `Add Elevator and PassengerRequest structures`.
+- Every PR should include: summary, how to test, sample output/screenshots (when relevant), and concepts covered.
+- Keep the simulation simple and explainable; do not claim guaranteed optimal dispatch.
+
+## Limitations
+
+- Educational simulation only; it does not control real elevators.
+- Simplified model: no door timing, acceleration, capacity, or real-time concurrency.
+- LiftLogic is a heuristic, **not** a guaranteed optimal dispatch algorithm.
+
+## License / Academic Use
+
+Created for academic coursework at Bahria University. Reuse or submission outside the team/course context should follow university academic integrity policies.

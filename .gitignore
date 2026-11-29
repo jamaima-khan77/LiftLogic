@@ -1,0 +1,25 @@
+# Build artifacts
+*.exe
+*.out
+*.obj
+*.o
+*.pdb
+*.ilk
+liftlogic
+liftlogic.exe
+
+# IDE/editor
+.vscode/
+.vs/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated reports/output
+reports/*.txt
+!reports/.gitkeep
