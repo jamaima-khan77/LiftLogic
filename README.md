@@ -8,11 +8,11 @@ LiftLogic is a console-based C++ simulation for a 7-level, 2-elevator building. 
 
 | Name | Enrollment Number | GitHub Username | Role |
 |---|---|---|---|
-| Asad Jehan Zeb (Leader) | 09-131262-021 | `TBD-asad` | Core model, dispatch logic, integration |
+| Asad Jehan Zeb (Leader) | 09-131262-021 | [@zanni098](https://github.com/zanni098) | Core model, dispatch logic, integration |
 | Jamaima Khan | 09-131262-033 | `TBD-jamaima` | Request input/generation, simulation engine, display/what-if |
-| Abdullah Wajid | 09-131262-007 | `TBD-abdullah` | Metrics, comparison reporting, file handling, testing/docs |
+| Abdullah Wajid | 09-131262-007 | [@abbasiiiabdullah717-sketch](https://github.com/abbasiiiabdullah717-sketch) | Metrics, comparison reporting, file handling, testing/docs |
 
-> Replace `TBD-*` GitHub usernames with actual accounts before final submission.
+> Jamaima's GitHub username is TBD; add it before final submission.
 
 ## Problem Statement
 

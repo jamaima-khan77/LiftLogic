@@ -16,9 +16,9 @@
 
 | Name | Enrollment Number | Planned GitHub Username |
 |---|---|---|
-| Asad Jehan Zeb (Leader) | 09-131262-021 | `TBD-asad` |
+| Asad Jehan Zeb (Leader) | 09-131262-021 | [@zanni098](https://github.com/zanni098) |
 | Jamaima Khan | 09-131262-033 | `TBD-jamaima` |
-| Abdullah Wajid | 09-131262-007 | `TBD-abdullah` |
+| Abdullah Wajid | 09-131262-007 | [@abbasiiiabdullah717-sketch](https://github.com/abbasiiiabdullah717-sketch) |
 
 ## Why This Project
 
