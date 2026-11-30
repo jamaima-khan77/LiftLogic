@@ -3,10 +3,12 @@
 #include <string>
 
 #include "Constants.h"
+#include "Dispatch.h"
 #include "Elevator.h"
 #include "FloorUtils.h"
 #include "PassengerRequest.h"
 #include "RequestInput.h"
+#include "Simulation.h"
 #include "SimulationResult.h"
 
 namespace {
@@ -96,9 +98,60 @@ int main() {
             case 4:
                 printNotImplemented("Dispatch strategy selection");
                 break;
-            case 5:
-                printNotImplemented("Simulation run and shaft status view");
+            case 5: {
+                if (requestCount <= 0) {
+                    std::cout << "\nNo requests stored. Use option 2 first.\n\n";
+                    break;
+                }
+
+                // PR 5 works on copies: the stored manual requests and the
+                // scaffold elevators are never modified by a simulation run.
+                LiftLogic::PassengerRequest workingRequests[LiftLogic::MAX_REQUESTS];
+                for (int i = 0; i < requestCount; ++i) {
+                    workingRequests[i] = requests[i];
+                    workingRequests[i].assignedElevatorId = -1;
+                    workingRequests[i].pickupTime = -1;
+                    workingRequests[i].waitingTime = -1;
+                }
+
+                LiftLogic::Elevator workingElevators[LiftLogic::MAX_ELEVATOR_COUNT];
+                for (int i = 0; i < LiftLogic::DEFAULT_ELEVATOR_COUNT; ++i) {
+                    workingElevators[i] = elevators[i];
+                    workingElevators[i].queueSize = 0;
+                    workingElevators[i].freeAtTime = 0;
+                    workingElevators[i].lastPlannedFloor = 0;
+                    workingElevators[i].totalMovement = 0;
+                    workingElevators[i].passengersServed = 0;
+                }
+
+                // Strategy selection is refined in PR 7; Round-robin gives a
+                // deterministic end-to-end run for this PR.
+                LiftLogic::assignRequests(
+                    workingRequests, requestCount, workingElevators,
+                    LiftLogic::DEFAULT_ELEVATOR_COUNT,
+                    LiftLogic::DispatchStrategy::RoundRobin);
+                LiftLogic::runSimulation(
+                    workingRequests, requestCount, workingElevators,
+                    LiftLogic::DEFAULT_ELEVATOR_COUNT);
+
+                std::cout << "\nSimulation strategy: Round-robin\n";
+                LiftLogic::printElevatorStatus(
+                    workingElevators, LiftLogic::DEFAULT_ELEVATOR_COUNT);
+                LiftLogic::printShaftSnapshot(
+                    workingElevators, LiftLogic::DEFAULT_ELEVATOR_COUNT,
+                    workingRequests, requestCount, 0);
+
+                int finalTime = 0;
+                for (int i = 0; i < LiftLogic::DEFAULT_ELEVATOR_COUNT; ++i) {
+                    if (workingElevators[i].freeAtTime > finalTime) {
+                        finalTime = workingElevators[i].freeAtTime;
+                    }
+                }
+                LiftLogic::printShaftSnapshot(
+                    workingElevators, LiftLogic::DEFAULT_ELEVATOR_COUNT,
+                    workingRequests, requestCount, finalTime);
                 break;
+            }
             case 6:
                 printNotImplemented("Strategy comparison");
                 break;

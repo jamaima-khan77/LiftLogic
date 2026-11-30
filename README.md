@@ -28,7 +28,7 @@ LiftLogic asks: **given the same passenger requests and two elevators, which dis
 - **Fair comparison:** same request set across all strategies.
 - **What-if mode:** compare 1, 2, and 3 elevators.
 - **Reports:** save/load simulation reports using file handling.
-- **Console visualization:** simple shaft/status snapshot view.
+- **Console visualization:** simple shaft/status snapshot view (PR 5; wired into menu option 5).
 
 ## C++ Concepts Used
 
@@ -60,16 +60,19 @@ LiftLogic/
 │   ├── Metrics.h
 │   ├── PassengerRequest.h
 │   ├── RequestInput.h
+│   ├── Simulation.h
 │   └── SimulationResult.h
 ├── src/
 │   ├── Dispatch.cpp
 │   ├── FloorUtils.cpp
 │   ├── Metrics.cpp
 │   ├── RequestInput.cpp
+│   ├── Simulation.cpp
 │   └── main.cpp
 └── tests/
     ├── DispatchTest.cpp
-    └── MetricsTest.cpp
+    ├── MetricsTest.cpp
+    └── SimulationTest.cpp
 ```
 
 ## Build and Run
@@ -120,7 +123,28 @@ Expected: estimates `3` and `4`, LiftLogic/Distance-only choose Elevator 1,
 round-robin gives `E1, E2, E1, E2`, ties choose the lower id, and invalid
 requests are skipped, followed by a `PASS` line.
 
-## Current Status (PR 1 + PR 2 + PR 3 + PR 4)
+### Test the PR 5 simulation helpers
+
+This smoke test has its own `main`, so compile it separately from `src/*.cpp`:
+
+```bash
+g++ -std=c++17 -Wall -Wextra -Iinclude src/Dispatch.cpp src/FloorUtils.cpp src/Simulation.cpp tests/SimulationTest.cpp -o simulation_test
+./simulation_test   # Linux/macOS
+.\simulation_test.exe  # Windows
+```
+
+Expected: requests sort by arrival then id; three requests on two elevators
+produce waits `0, 2, 6`, movement `13` (E1) and `5` (E2), and served counts `2`
+and `1`; stored requests remain unchanged; zero requests reset state safely;
+the shaft view prints all 7 floors, followed by `ALL SIMULATION TESTS PASSED`.
+
+### Try the full menu path
+
+Build the main program, choose `2` to enter requests, then choose `5` to run a
+round-robin simulation. The program prints elevator status and shaft snapshots
+at `t=0` and at the final simulation clock.
+
+## Current Status (PR 1 + PR 2 + PR 3 + PR 4 + PR 5)
 
 The project foundation, request input, result reporting helpers, and dispatch logic are in place:
 
@@ -137,10 +161,19 @@ The project foundation, request input, result reporting helpers, and dispatch lo
 - Dispatch updates `assignedElevatorId`, queues, `freeAtTime`, and `lastPlannedFloor`;
   movement and served counters are left to the simulation PR 5 to avoid double counting.
 - Manual dispatch smoke test under `tests/DispatchTest.cpp` (PR 4).
+- Simulation helpers (PR 5): `sortRequestsByArrival` (insertion sort),
+  `runSimulation` (clock/movement/wait formulas), `printElevatorStatus`, and
+  `printShaftSnapshot`.
+- Simulation runs on a copy of the stored requests; the original manual input
+  is never destroyed.
+- Menu option 5 runs a round-robin simulation and prints status plus 7-floor
+  shaft snapshots at `t=0` and at the final clock (strategy selection is
+  refined in PR 7).
+- Manual simulation smoke test under `tests/SimulationTest.cpp` (PR 5).
 - README, ABOUT, and 9-PR delivery plan.
 
-Simulation logic, random generation, full comparison/UI wiring, and file handling
-remain planned in later PRs.
+Random generation, strategy comparison/UI wiring, what-if mode, and file
+handling remain planned in later PRs.
 
 ## 9-PR Plan (3 PRs per Member)
 
@@ -166,7 +199,7 @@ Each planned PR has a matching GitHub issue with full requirements and steps:
 | 2 | [#2](https://github.com/zanni098/LiftLogic/issues/2) | Done / closed by PR [#1](https://github.com/zanni098/LiftLogic/pull/1) |
 | 3 | [#3](https://github.com/zanni098/LiftLogic/issues/3) | Done / closed by PR [#11](https://github.com/zanni098/LiftLogic/pull/11) |
 | 4 | [#4](https://github.com/zanni098/LiftLogic/issues/4) | Done / closed by PR [#12](https://github.com/zanni098/LiftLogic/pull/12) |
-| 5 | [#5](https://github.com/zanni098/LiftLogic/issues/5) | Open — Jamaima |
+| 5 | [#5](https://github.com/zanni098/LiftLogic/issues/5) | Done — PR [#13](https://github.com/zanni098/LiftLogic/pull/13) (open) |
 | 6 | [#6](https://github.com/zanni098/LiftLogic/issues/6) | Open — Abdullah |
 | 7 | [#7](https://github.com/zanni098/LiftLogic/issues/7) | Open — Asad |
 | 8 | [#8](https://github.com/zanni098/LiftLogic/issues/8) | Open — Jamaima |
