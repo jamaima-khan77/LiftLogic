@@ -50,7 +50,8 @@ LiftLogic/
 ├── ABOUT.md
 ├── .gitignore
 ├── docs/
-│   └── PR_PLAN.md
+│   ├── PR_PLAN.md
+│   └── CP-Project-14112026-064751pm.docx
 ├── include/
 │   ├── Constants.h
 │   ├── Elevator.h
@@ -111,6 +112,28 @@ Simulation logic, dispatch strategies, random generation, reporting, and file ha
 | 7 | Asad Jehan Zeb | `asad/pr7-integration-menu-flow` | Integration & menu flow | Full menu wiring, strategy selection, cleanup/lifecycle, integration fixes | Menu paths work without crashes/leaks |
 | 8 | Jamaima Khan | `jamaima/pr8-random-whatif` | Random generation & what-if | Fixed-seed generator, 3 traffic patterns, 1/2/3 elevator what-if mode | Seed reproducible; what-if works |
 | 9 | Abdullah Wajid | `abdullah/pr9-file-tests-docs` | File handling, tests, polish | Save/load reports, edge-case tests, mockups/output, final doc alignment | Reports persist/load; docs match behavior |
+
+## Issue Tracker
+
+Each planned PR has a matching GitHub issue with full requirements and steps:
+
+| Project PR | Issue | Status |
+|---:|---|---|
+| 1 | [#10](https://github.com/zanni098/LiftLogic/issues/10) | Done / closed |
+| 2 | [#2](https://github.com/zanni098/LiftLogic/issues/2) | Done / closed by PR [#1](https://github.com/zanni098/LiftLogic/pull/1) |
+| 3 | [#3](https://github.com/zanni098/LiftLogic/issues/3) | Open — Abdullah |
+| 4 | [#4](https://github.com/zanni098/LiftLogic/issues/4) | Open — Asad |
+| 5 | [#5](https://github.com/zanni098/LiftLogic/issues/5) | Open — Jamaima |
+| 6 | [#6](https://github.com/zanni098/LiftLogic/issues/6) | Open — Abdullah |
+| 7 | [#7](https://github.com/zanni098/LiftLogic/issues/7) | Open — Asad |
+| 8 | [#8](https://github.com/zanni098/LiftLogic/issues/8) | Open — Jamaima |
+| 9 | [#9](https://github.com/zanni098/LiftLogic/issues/9) | Open — Abdullah |
+
+> GitHub issues and pull requests share one number sequence. GitHub PR `1` implemented planned project PR `2`; issue `2` is therefore the matching tracker for that work. Planned PR `1` is tracked by issue `10` because GitHub number `1` was already occupied.
+
+## Course Brief
+
+The original assignment brief is included in the repository: [docs/CP-Project-14112026-064751pm.docx](docs/CP-Project-14112026-064751pm.docx).
 
 ## Collaboration Rules
 
