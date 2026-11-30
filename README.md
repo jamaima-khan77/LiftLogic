@@ -142,7 +142,7 @@ Each planned PR has a matching GitHub issue with full requirements and steps:
 |---:|---|---|
 | 1 | [#10](https://github.com/zanni098/LiftLogic/issues/10) | Done / closed |
 | 2 | [#2](https://github.com/zanni098/LiftLogic/issues/2) | Done / closed by PR [#1](https://github.com/zanni098/LiftLogic/pull/1) |
-| 3 | [#3](https://github.com/zanni098/LiftLogic/issues/3) | Implemented on `abdullah/pr3-results-formatting` — awaiting review |
+| 3 | [#3](https://github.com/zanni098/LiftLogic/issues/3) | Done / closed by PR [#11](https://github.com/zanni098/LiftLogic/pull/11) |
 | 4 | [#4](https://github.com/zanni098/LiftLogic/issues/4) | Open — Asad |
 | 5 | [#5](https://github.com/zanni098/LiftLogic/issues/5) | Open — Jamaima |
 | 6 | [#6](https://github.com/zanni098/LiftLogic/issues/6) | Open — Abdullah |
