@@ -199,7 +199,7 @@ Each planned PR has a matching GitHub issue with full requirements and steps:
 | 2 | [#2](https://github.com/zanni098/LiftLogic/issues/2) | Done / closed by PR [#1](https://github.com/zanni098/LiftLogic/pull/1) |
 | 3 | [#3](https://github.com/zanni098/LiftLogic/issues/3) | Done / closed by PR [#11](https://github.com/zanni098/LiftLogic/pull/11) |
 | 4 | [#4](https://github.com/zanni098/LiftLogic/issues/4) | Done / closed by PR [#12](https://github.com/zanni098/LiftLogic/pull/12) |
-| 5 | [#5](https://github.com/zanni098/LiftLogic/issues/5) | Done — PR [#13](https://github.com/zanni098/LiftLogic/pull/13) (open) |
+| 5 | [#5](https://github.com/zanni098/LiftLogic/issues/5) | Done / closed by PR [#13](https://github.com/zanni098/LiftLogic/pull/13) |
 | 6 | [#6](https://github.com/zanni098/LiftLogic/issues/6) | Open — Abdullah |
 | 7 | [#7](https://github.com/zanni098/LiftLogic/issues/7) | Open — Asad |
 | 8 | [#8](https://github.com/zanni098/LiftLogic/issues/8) | Open — Jamaima |
