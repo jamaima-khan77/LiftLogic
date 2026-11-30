@@ -1,10 +1,12 @@
 #include <iostream>
+#include <limits>
 #include <string>
 
 #include "Constants.h"
 #include "Elevator.h"
 #include "FloorUtils.h"
 #include "PassengerRequest.h"
+#include "RequestInput.h"
 #include "SimulationResult.h"
 
 namespace {
@@ -40,7 +42,7 @@ void printScaffoldStatus(const LiftLogic::Elevator elevators[], int elevatorCoun
                   << " | free at: " << e->freeAtTime
                   << " | served: " << e->passengersServed << "\n";
     }
-    std::cout << "Request/dispatch/simulation/report features are planned in PR 2-9.\n\n";
+    std::cout << "Dispatch/simulation/report features are planned in PR 3-9.\n\n";
 }
 
 void printNotImplemented(const std::string& feature) {
@@ -62,9 +64,9 @@ int main() {
     }
 
     LiftLogic::PassengerRequest requests[LiftLogic::MAX_REQUESTS];
+    int requestCount = 0;
     LiftLogic::SimulationResult results[3];
-    (void)requests; // Unused in PR 1 scaffold.
-    (void)results;  // Unused in PR 1 scaffold.
+    (void)results; // Unused until results formatting in PR 3.
 
     bool running = true;
     while (running) {
@@ -79,13 +81,14 @@ int main() {
             std::cout << "\nInvalid input. Please enter a menu number.\n\n";
             continue;
         }
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
         switch (choice) {
             case 1:
                 printScaffoldStatus(elevators, LiftLogic::DEFAULT_ELEVATOR_COUNT);
                 break;
             case 2:
-                printNotImplemented("Manual request entry/validation");
+                LiftLogic::enterRequests(requests, requestCount);
                 break;
             case 3:
                 printNotImplemented("Random request generation");
