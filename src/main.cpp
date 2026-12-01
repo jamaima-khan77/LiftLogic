@@ -9,9 +9,11 @@
 #include "FloorUtils.h"
 #include "Metrics.h"
 #include "PassengerRequest.h"
+#include "RequestGenerator.h"
 #include "RequestInput.h"
 #include "Simulation.h"
 #include "SimulationResult.h"
+#include "WhatIf.h"
 
 namespace {
 
@@ -26,6 +28,31 @@ const char* strategyLabel(LiftLogic::DispatchStrategy strategy) {
         default:
             return "Unknown strategy";
     }
+}
+
+bool readIntInRange(const std::string& prompt, int minValue, int maxValue,
+                    int& value) {
+    std::cout << prompt;
+    if (!(std::cin >> value)) {
+        if (std::cin.eof()) {
+            std::cin.clear();
+            std::cout << "\nInput closed. Returning to menu.\n\n";
+            return false;
+        }
+        std::cin.clear();
+        std::string badInput;
+        std::getline(std::cin, badInput);
+        std::cout << "\nInvalid input. Returning to menu.\n\n";
+        return false;
+    }
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+    if (value < minValue || value > maxValue) {
+        std::cout << "\nPlease enter a value from " << minValue << " to "
+                  << maxValue << ".\n\n";
+        return false;
+    }
+    return true;
 }
 
 void printHeader() {
@@ -177,6 +204,73 @@ void runComparison(const LiftLogic::PassengerRequest requests[], int requestCoun
     std::cout << "\nLiftLogic is a heuristic, not a guaranteed optimal strategy.\n\n";
 }
 
+void generateRequestsMenu(LiftLogic::PassengerRequest requests[], int& requestCount) {
+    const int remaining = LiftLogic::MAX_REQUESTS - requestCount;
+    if (remaining <= 0) {
+        std::cout << "\nRequest limit reached (" << LiftLogic::MAX_REQUESTS
+                  << " requests).\n\n";
+        return;
+    }
+
+    LiftLogic::printTrafficPatternMenu();
+    int patternChoice = 0;
+    if (!readIntInRange("Choice (1-3): ", 1, 3, patternChoice)) {
+        return;
+    }
+
+    int count = 0;
+    if (!readIntInRange("How many requests? (1-" + std::to_string(remaining) + "): ",
+                        1, remaining, count)) {
+        return;
+    }
+
+    int seed = 0;
+    if (!readIntInRange("Seed (integer): ", std::numeric_limits<int>::min(),
+                        std::numeric_limits<int>::max(), seed)) {
+        return;
+    }
+
+    LiftLogic::TrafficPattern pattern = LiftLogic::TrafficPattern::Random;
+    switch (patternChoice) {
+        case 2:
+            pattern = LiftLogic::TrafficPattern::MorningPeak;
+            break;
+        case 3:
+            pattern = LiftLogic::TrafficPattern::ClassChangeover;
+            break;
+        default:
+            break;
+    }
+
+    LiftLogic::generateRequests(requests, requestCount, count, seed, pattern);
+    std::cout << "\nGenerated " << count << " seeded request(s). Same pattern, "
+              << "count, and seed always replay this table.\n";
+    LiftLogic::printRequests(requests, requestCount);
+}
+
+void runWhatIfMenu(const LiftLogic::PassengerRequest requests[], int requestCount,
+                   int& elevatorCount, LiftLogic::DispatchStrategy strategy) {
+    if (requestCount <= 0) {
+        std::cout << "\nNo requests stored. Use option 2 or 3 first.\n\n";
+        return;
+    }
+
+    // The selected count becomes the session count for options 5 and 6; the
+    // what-if table always compares 1, 2, and 3 elevators on the same input.
+    if (!readIntInRange("\nSet current elevator count (1-3): ", 1, 3, elevatorCount)) {
+        return;
+    }
+
+    LiftLogic::SimulationResult results[3];
+    LiftLogic::runWhatIf(requests, requestCount, strategy, results);
+
+    std::cout << "\nWhat-if: " << strategyLabel(strategy) << " on the same "
+              << requestCount << " requests (1, 2, and 3 elevators):\n";
+    LiftLogic::printWhatIfTable(results, 3);
+    std::cout << "Stored requests were not modified. Current elevator count is now "
+              << elevatorCount << ".\n\n";
+}
+
 } // namespace
 
 int main() {
@@ -216,7 +310,7 @@ int main() {
                 LiftLogic::enterRequests(requests, requestCount);
                 break;
             case 3:
-                printNotImplemented("Random request generation");
+                generateRequestsMenu(requests, requestCount);
                 break;
             case 4:
                 selectStrategy(selectedStrategy);
@@ -228,7 +322,7 @@ int main() {
                 runComparison(requests, requestCount, elevatorCount, results);
                 break;
             case 7:
-                printNotImplemented("What-if elevator count mode");
+                runWhatIfMenu(requests, requestCount, elevatorCount, selectedStrategy);
                 break;
             case 8:
                 printNotImplemented("Save report");

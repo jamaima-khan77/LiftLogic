@@ -21,12 +21,12 @@ LiftLogic asks: **given the same passenger requests and two elevators, which dis
 ## Features (Planned)
 
 - **Building model:** 7 levels (`B=-1, G=0, 1..5`) and 2 elevators by default.
-- **Request handling:** manual entry with validation (PR 2) and random generation with fixed seed (planned).
-- **Traffic patterns:** random, morning peak, class changeover.
-- **Dispatch strategies:** Round-robin, Distance-only, LiftLogic heuristic (helpers implemented in PR 4; menu wiring planned).
-- **Metrics:** average wait, longest wait, total floors travelled, passengers served (compute/formatting helpers implemented in PR 3; simulation wiring planned).
-- **Fair comparison:** same request set across all strategies (helpers implemented in PR 6; menu wiring planned).
-- **What-if mode:** compare 1, 2, and 3 elevators.
+- **Request handling:** manual entry with validation (PR 2) and seeded generation (PR 8).
+- **Traffic patterns:** random, morning peak, class changeover (PR 8).
+- **Dispatch strategies:** Round-robin, Distance-only, LiftLogic heuristic (PR 4; selectable in the menu from PR 7).
+- **Metrics:** average wait, longest wait, total floors travelled, passengers served (PR 3; wired into simulation/comparison).
+- **Fair comparison:** same request set across all strategies (PR 6; wired into menu option 6 in PR 7).
+- **What-if mode:** compare 1, 2, and 3 elevators on the same requests (PR 8).
 - **Reports:** save/load simulation reports using file handling.
 - **Console visualization:** simple shaft/status snapshot view (PR 5; wired into menu option 5).
 
@@ -60,22 +60,28 @@ LiftLogic/
 │   ├── FloorUtils.h
 │   ├── Metrics.h
 │   ├── PassengerRequest.h
+│   ├── RequestGenerator.h
 │   ├── RequestInput.h
 │   ├── Simulation.h
-│   └── SimulationResult.h
+│   ├── SimulationResult.h
+│   └── WhatIf.h
 ├── src/
 │   ├── Comparison.cpp
 │   ├── Dispatch.cpp
 │   ├── FloorUtils.cpp
 │   ├── Metrics.cpp
+│   ├── RequestGenerator.cpp
 │   ├── RequestInput.cpp
 │   ├── Simulation.cpp
+│   ├── WhatIf.cpp
 │   └── main.cpp
 └── tests/
     ├── ComparisonTest.cpp
     ├── DispatchTest.cpp
     ├── MetricsTest.cpp
-    └── SimulationTest.cpp
+    ├── RequestGeneratorTest.cpp
+    ├── SimulationTest.cpp
+    └── WhatIfTest.cpp
 ```
 
 ## Build and Run
@@ -165,15 +171,45 @@ LiftLogic heuristic  |     2.60 |        6 |       25 |      5
 
 The numbers are heuristic results for the test data, not a proof of optimality.
 
+### Test the PR 8 seeded generator
+
+This smoke test has its own `main`, so compile it separately from `src/*.cpp`:
+
+```bash
+g++ -std=c++17 -Wall -Wextra -Iinclude src/RequestGenerator.cpp src/FloorUtils.cpp src/RequestInput.cpp tests/RequestGeneratorTest.cpp -o request_generator_test
+./request_generator_test   # Linux/macOS
+.\request_generator_test.exe  # Windows
+```
+
+Expected: seed `42` + MorningPeak + `10` requests replay exactly, all three
+patterns produce valid requests, arrival steps respect each pattern's range,
+generation stops at `MAX_REQUESTS`, and the test ends with
+`PASS: seeded generator is reproducible and valid.`
+
+### Test the PR 8 what-if mode
+
+This smoke test also has its own `main`:
+
+```bash
+g++ -std=c++17 -Wall -Wextra -Iinclude src/Comparison.cpp src/Dispatch.cpp src/FloorUtils.cpp src/Metrics.cpp src/Simulation.cpp src/WhatIf.cpp tests/WhatIfTest.cpp -o whatif_test
+./whatif_test   # Linux/macOS
+.\whatif_test.exe  # Windows
+```
+
+Expected: one row each for 1, 2, and 3 elevators, all five sample requests
+served, stored requests unchanged, and
+`PASS: what-if mode compares 1, 2, and 3 elevators fairly.`
+
 ### Try the full menu path
 
-Build the main program, choose `2` to enter requests, choose `4` to select a
-strategy, choose `5` to run a simulation, and choose `6` to compare all three
-strategies on the same request set. Use `1` to reset a session and `0` to exit.
+Build the main program, choose `3` to generate requests (pattern, count, and
+seed), or `2` to enter requests manually. Choose `4` to select a strategy,
+`5` to run a simulation, `6` to compare all three strategies, and `7` for the
+1/2/3-elevator what-if table. Use `1` to reset a session and `0` to exit.
 
-## Current Status (PR 1 + PR 2 + PR 3 + PR 4 + PR 5 + PR 6 + PR 7)
+## Current Status (PR 1 + PR 2 + PR 3 + PR 4 + PR 5 + PR 6 + PR 7 + PR 8)
 
-The project foundation, request input, result reporting helpers, dispatch logic, fair comparison helpers, and menu integration are in place:
+The project foundation, request input, seeded generation, result reporting helpers, dispatch logic, fair comparison helpers, what-if mode, and menu integration are in place:
 
 - Repository/project scaffold.
 - Core domain structures: `Elevator`, `PassengerRequest`, `SimulationResult`.
@@ -205,10 +241,17 @@ The project foundation, request input, result reporting helpers, dispatch logic,
 - Menu integration (PR 7): dynamic request array (`new[]`/`delete[]`), session
   reset, strategy selection, selected-strategy run, comparison wiring, safe
   invalid/EOF input handling, and clean exit.
+- Seeded generator (PR 8): `generateRequests` and `printTrafficPatternMenu` with
+  Random, MorningPeak, and ClassChangeover patterns; the same seed, pattern,
+  and count replay identical valid requests without exceeding `MAX_REQUESTS`.
+- What-if mode (PR 8): `runWhatIf` and `printWhatIfTable` compare 1, 2, and 3
+  elevators on private request copies with fresh elevators; stored requests
+  stay unchanged. Menu option 3 generates traffic and option 7 prints the table.
+- Manual generator and what-if smoke tests under `tests/RequestGeneratorTest.cpp`
+  and `tests/WhatIfTest.cpp` (PR 8).
 - README, ABOUT, and 9-PR delivery plan.
 
-Random generation (option 3), what-if mode (option 7), and file handling
-(options 8-9) remain planned in PRs 8-9.
+File handling (options 8-9) remains planned in PR 9.
 
 ## 9-PR Plan (3 PRs per Member)
 
@@ -237,7 +280,7 @@ Each planned PR has a matching GitHub issue with full requirements and steps:
 | 5 | [#5](https://github.com/zanni098/LiftLogic/issues/5) | Done / closed by PR [#13](https://github.com/zanni098/LiftLogic/pull/13) |
 | 6 | [#6](https://github.com/zanni098/LiftLogic/issues/6) | Done / closed by PR [#14](https://github.com/zanni098/LiftLogic/pull/14) |
 | 7 | [#7](https://github.com/zanni098/LiftLogic/issues/7) | Done / closed by PR [#15](https://github.com/zanni098/LiftLogic/pull/15) |
-| 8 | [#8](https://github.com/zanni098/LiftLogic/issues/8) | Open — Jamaima |
+| 8 | [#8](https://github.com/zanni098/LiftLogic/issues/8) | Done — PR [#16](https://github.com/zanni098/LiftLogic/pull/16) (open) |
 | 9 | [#9](https://github.com/zanni098/LiftLogic/issues/9) | Open — Abdullah |
 
 > GitHub issues and pull requests share one number sequence. GitHub PR `1` implemented planned project PR `2`; issue `2` is therefore the matching tracker for that work. Planned PR `1` is tracked by issue `10` because GitHub number `1` was already occupied.
