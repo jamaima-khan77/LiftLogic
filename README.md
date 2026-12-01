@@ -280,7 +280,7 @@ Each planned PR has a matching GitHub issue with full requirements and steps:
 | 5 | [#5](https://github.com/zanni098/LiftLogic/issues/5) | Done / closed by PR [#13](https://github.com/zanni098/LiftLogic/pull/13) |
 | 6 | [#6](https://github.com/zanni098/LiftLogic/issues/6) | Done / closed by PR [#14](https://github.com/zanni098/LiftLogic/pull/14) |
 | 7 | [#7](https://github.com/zanni098/LiftLogic/issues/7) | Done / closed by PR [#15](https://github.com/zanni098/LiftLogic/pull/15) |
-| 8 | [#8](https://github.com/zanni098/LiftLogic/issues/8) | Done — PR [#16](https://github.com/zanni098/LiftLogic/pull/16) (open) |
+| 8 | [#8](https://github.com/zanni098/LiftLogic/issues/8) | Done / closed by PR [#16](https://github.com/zanni098/LiftLogic/pull/16) |
 | 9 | [#9](https://github.com/zanni098/LiftLogic/issues/9) | Open — Abdullah |
 
 > GitHub issues and pull requests share one number sequence. GitHub PR `1` implemented planned project PR `2`; issue `2` is therefore the matching tracker for that work. Planned PR `1` is tracked by issue `10` because GitHub number `1` was already occupied.
