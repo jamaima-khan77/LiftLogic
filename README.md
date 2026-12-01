@@ -236,7 +236,7 @@ Each planned PR has a matching GitHub issue with full requirements and steps:
 | 4 | [#4](https://github.com/zanni098/LiftLogic/issues/4) | Done / closed by PR [#12](https://github.com/zanni098/LiftLogic/pull/12) |
 | 5 | [#5](https://github.com/zanni098/LiftLogic/issues/5) | Done / closed by PR [#13](https://github.com/zanni098/LiftLogic/pull/13) |
 | 6 | [#6](https://github.com/zanni098/LiftLogic/issues/6) | Done / closed by PR [#14](https://github.com/zanni098/LiftLogic/pull/14) |
-| 7 | [#7](https://github.com/zanni098/LiftLogic/issues/7) | Implemented on `asad/pr7-integration-menu-flow` — awaiting review |
+| 7 | [#7](https://github.com/zanni098/LiftLogic/issues/7) | Done / closed by PR [#15](https://github.com/zanni098/LiftLogic/pull/15) |
 | 8 | [#8](https://github.com/zanni098/LiftLogic/issues/8) | Open — Jamaima |
 | 9 | [#9](https://github.com/zanni098/LiftLogic/issues/9) | Open — Abdullah |
 
