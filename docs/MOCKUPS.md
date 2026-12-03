@@ -1,7 +1,8 @@
 # LiftLogic Sample Output (Captured)
 
 These snippets were copied from real runs of the built program on Windows with
-`g++ 16.2.0`. Menu prompts were driven with scripted input; the numbers are the
+MSVC 19.44; the g++ build command below is the documented cross-platform
+equivalent. Menu prompts were driven with scripted input; the numbers are the
 actual program output, not illustrative placeholders.
 
 Build command:
@@ -186,3 +187,21 @@ Report filename [reports/liftlogic_report.txt]: reports/no_such_report.txt
 Could not open report file: reports/no_such_report.txt
 Report not loaded. Check the filename and try again.
 ```
+
+## 9. Arrival-order independence (issue #23)
+
+The same five requests were entered through menu option `2` in two different
+orders. Both runs printed this identical comparison table:
+
+```text
+Strategy comparison (same request set, 2 elevators):
+
+Strategy             | Avg Wait | Max Wait | Movement | Served
+---------------------+----------+----------+----------+-------
+Round-robin          |     2.60 |        6 |       25 |      5
+Distance-only        |     3.60 |        9 |       24 |      5
+LiftLogic heuristic  |     2.60 |        6 |       25 |      5
+```
+
+The captured strategy rows matched exactly in both runs, while each run kept
+its own stored request rows in entry order.
